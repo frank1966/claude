@@ -1,0 +1,235 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f9;
+  color: #1f2937;
+}
+
+.topbar {
+  background: #1e3a8a;
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h1 { margin: 0; font-size: 20px; }
+.stats { font-size: 14px; opacity: 0.9; }
+.stats span { font-weight: bold; font-size: 16px; }
+
+main { padding: 20px; max-width: 1400px; margin: 0 auto; }
+
+.controles {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.controles input,
+.controles select {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+#buscador { flex: 1; min-width: 220px; }
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.btn-primario { background: #2563eb; color: white; }
+.btn-primario:hover { background: #1d4ed8; }
+
+.btn-secundario { background: #e5e7eb; color: #1f2937; }
+.btn-secundario:hover { background: #d1d5db; }
+
+.btn-peligro { background: #dc2626; color: white; }
+.btn-peligro:hover { background: #b91c1c; }
+
+.tabla-wrapper {
+  background: white;
+  border-radius: 8px;
+  overflow-x: auto;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+
+thead { background: #1e3a8a; color: white; position: sticky; top: 0; }
+
+th, td {
+  padding: 8px 10px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #eef1f5;
+}
+
+tbody tr:hover { background: #f0f5ff; }
+
+.acciones-cell { display: flex; gap: 6px; }
+.acciones-cell button { padding: 4px 8px; font-size: 12px; }
+
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.paginacion button {
+  padding: 6px 14px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.paginacion button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Modal */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-fondo.oculto { display: none; }
+
+.modal {
+  background: white;
+  padding: 24px;
+  border-radius: 10px;
+  width: 500px;
+  max-width: 92vw;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.modal h2 { margin-top: 0; }
+
+#formRegistro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+}
+#formRegistro label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: bold;
+  color: #475569;
+  gap: 4px;
+}
+#formRegistro input, #formRegistro select {
+  padding: 7px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: normal;
+  color: #1f2937;
+}
+
+.modal-botones {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #111827;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 200;
+}
+.toast.oculto { display: none; }
+.toast.error { background: #b91c1c; }
+
+.nota-admin {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 20px;
+}
+.nota-admin a { color: #2563eb; font-weight: bold; text-decoration: none; }
+.nota-admin a:hover { text-decoration: underline; }
+
+/* Pantalla de login (/admin) */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f6f9;
+}
+.login-box {
+  background: white;
+  padding: 32px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  width: 340px;
+  max-width: 90vw;
+}
+.login-box h1 { font-size: 18px; margin-top: 0; text-align: center; }
+.login-box label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: bold;
+  color: #475569;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.login-box input {
+  padding: 9px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.login-box button { width: 100%; padding: 10px; margin-top: 6px; }
+.login-error {
+  color: #b91c1c;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 10px;
+  min-height: 16px;
+}
+.barra-admin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  background: #0f172a;
+  color: white;
+  font-size: 13px;
+}
+.barra-admin a, .barra-admin button {
+  color: white;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  text-decoration: none;
+}
+.oculto { display: none !important; }

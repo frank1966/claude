@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Registro de Personas</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- Pantalla de login -->
+<div id="pantallaLogin" class="login-wrapper">
+  <div class="login-box">
+    <h1>🔒 Acceso administrador</h1>
+    <form id="formLogin">
+      <label>Correo
+        <input type="email" id="loginCorreo" required autocomplete="username">
+      </label>
+      <label>Contraseña
+        <input type="password" id="loginPassword" required autocomplete="current-password">
+      </label>
+      <button type="submit" class="btn btn-primario">Iniciar sesión</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Panel de administración (oculto hasta iniciar sesión) -->
+<div id="panelAdmin" class="oculto">
+
+  <div class="barra-admin">
+    <span>Sesión: <strong id="correoSesion"></strong></span>
+    <div style="display:flex; gap:8px;">
+      <a href="/">Ver sitio público</a>
+      <button id="btnCerrarSesion">Cerrar sesión</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <h1>📋 Registro de Personas — Administración</h1>
+    <div class="stats">
+      <span id="totalRegistros">0</span> registros
+    </div>
+  </header>
+
+  <main>
+    <section class="controles">
+      <input type="text" id="buscador" placeholder="Buscar por nombre, correo, CURP, etc...">
+
+      <select id="filtroEntidad">
+        <option value="">Todas las entidades</option>
+      </select>
+
+      <select id="filtroGenero">
+        <option value="">Todos los géneros</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+      </select>
+
+      <button id="btnNuevo" class="btn btn-primario">+ Nuevo registro</button>
+    </section>
+
+    <section class="tabla-wrapper">
+      <table id="tabla">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido Paterno</th>
+            <th>Apellido Materno</th>
+            <th>Edad</th>
+            <th>Fecha Nac.</th>
+            <th>Entidad</th>
+            <th>Estado Civil</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>CURP</th>
+            <th>Género</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTabla"></tbody>
+      </table>
+    </section>
+
+    <section class="paginacion">
+      <button id="btnAnterior">‹ Anterior</button>
+      <span id="infoPagina">Página 1</span>
+      <button id="btnSiguiente">Siguiente ›</button>
+    </section>
+  </main>
+
+  <!-- Modal de edición / creación -->
+  <div id="modalFondo" class="modal-fondo oculto">
+    <div class="modal">
+      <h2 id="modalTitulo">Editar registro</h2>
+      <form id="formRegistro">
+        <input type="hidden" id="f_id">
+
+        <label>Nombre <input type="text" id="f_nombre" required></label>
+        <label>Apellido Paterno <input type="text" id="f_paterno" required></label>
+        <label>Apellido Materno <input type="text" id="f_materno" required></label>
+        <label>Edad <input type="number" id="f_edad" min="0" max="120" required></label>
+        <label>Fecha de Nacimiento <input type="text" id="f_fecha" placeholder="DD/MM/AAAA"></label>
+        <label>Entidad <input type="text" id="f_entidad" required></label>
+        <label>Estado Civil <input type="text" id="f_civil"></label>
+        <label>Correo <input type="email" id="f_correo" required></label>
+        <label>Teléfono <input type="text" id="f_telefono"></label>
+        <label>CURP <input type="text" id="f_curp"></label>
+        <label>Género
+          <select id="f_genero">
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+          </select>
+        </label>
+
+        <div class="modal-botones">
+          <button type="button" id="btnCancelar" class="btn btn-secundario">Cancelar</button>
+          <button type="submit" class="btn btn-primario">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast oculto"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Personas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>📋 Registro de Personas</h1>
+  <div class="stats">
+    <span id="totalRegistros">0</span> registros
+  </div>
+</header>
+
+<main>
+  <section class="controles">
+    <input type="text" id="buscador" placeholder="Buscar por nombre, correo, CURP, etc...">
+
+    <select id="filtroEntidad">
+      <option value="">Todas las entidades</option>
+    </select>
+
+    <select id="filtroGenero">
+      <option value="">Todos los géneros</option>
+      <option value="Masculino">Masculino</option>
+      <option value="Femenino">Femenino</option>
+    </select>
+  </section>
+
+  <section class="tabla-wrapper">
+    <table id="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellido Paterno</th>
+          <th>Apellido Materno</th>
+          <th>Edad</th>
+          <th>Fecha Nac.</th>
+          <th>Entidad</th>
+          <th>Estado Civil</th>
+          <th>Correo</th>
+          <th>Teléfono</th>
+          <th>CURP</th>
+          <th>Género</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpoTabla">
+        <!-- Filas generadas por JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <section class="paginacion">
+    <button id="btnAnterior">‹ Anterior</button>
+    <span id="infoPagina">Página 1</span>
+    <button id="btnSiguiente">Siguiente ›</button>
+  </section>
+
+  <p class="nota-admin">¿Eres administrador? <a href="/admin/">Inicia sesión aquí</a>.</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
